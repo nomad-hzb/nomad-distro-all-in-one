@@ -32,6 +32,18 @@ permissions:
   id-token: write
 
 jobs:
+
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      variants: ${{ steps.read.outputs.variants }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: |
+          variants=$(python3 -c 'import tomllib, json; print(json.dumps(tomllib.load(open("pyproject.toml","rb"))["nomad-distribution"]["nomad-distro"]["variants"]))')
+          echo "variants=$variants" >> "$GITHUB_OUTPUT"
+
   # Job 1: Update Lock File
   update-lockfile:
     name: Update Python Lock File
@@ -75,6 +87,7 @@ jobs:
       fail-fast: false
       matrix:
         group: [1, 2]
+        variant: ${{ fromJSON(needs.setup.outputs.variants) }}
     env:
       PLUGIN_TESTS_CI_NODE_TOTAL: 2
     steps:
@@ -99,7 +112,7 @@ jobs:
           # Convert line-separated plugin names to the CLI's comma-separated format.
           PLUGINS_STRING=$(echo "$PLUGIN_TESTS_PLUGINS_TO_SKIP" | tr '\n' ',' | sed 's/,$//')
           uv run \
-            --extra plugins \
+            --extra ${{ matrix.variant }} \
             --with "nomad-plugin-tests" \
             nomad-plugin-tests --plugins-to-skip "$PLUGINS_STRING"
 
@@ -130,6 +143,7 @@ jobs:
           # - service: cpu-action
           #   target: cpu_action_final
           #   image_suffix: /cpu-action
+        variant: ${{ fromJSON(needs.setup.outputs.variants) }}
 
     steps:
       - uses: actions/checkout@v7
@@ -161,6 +175,7 @@ jobs:
             NOMAD_DOCS_REPO=${{ env.NOMAD_DOCS_REPO }}
             NOMAD_DOCS_REPO_REF=${{ env.NOMAD_DOCS_REPO_REF }}
             JUPYTER_VERSION=${{ env.JUPYTER_VERSION }}
+            VARIANT=${{ matrix.variant }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
           target: ${{ matrix.target }}
@@ -185,7 +200,9 @@ jobs:
     env:
       APP_IMAGE: ${{ needs.build.outputs.app_image }}
       JUPYTER_IMAGE: ${{ needs.build.outputs.jupyter_image }}
-
+    strategy:
+      matrix:
+        variant: ${{ fromJSON(needs.setup.outputs.variants) }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -225,4 +242,4 @@ jobs:
         working-directory: tests
         run: |
           export PLUGINS_STRING=$(echo "$PLUGIN_TESTS_PLUGINS_TO_SKIP" | tr '\n' ',' | sed 's/,$//')
-          uv run --extra plugins pytest -p no:warnings -sv
+          uv run --extra ${{ matrix.variant }} pytest -p no:warnings -sv

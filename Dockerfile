@@ -7,6 +7,7 @@
 ARG PYTHON_VERSION=3.12
 ARG UV_VERSION=0.7
 ARG JUPYTER_VERSION=2025-04-14
+ARG VARIANT
 
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv_image
 
@@ -84,7 +85,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=source=.git,target=.git,type=bind \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --extra plugins
+    uv sync --extra ${VARIANT}
 
 
 COPY scripts ./scripts
@@ -127,7 +128,7 @@ WORKDIR /app
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --extra plugins --extra gpu-action
+    uv sync --extra ${VARIANT} --extra gpu-action
 
 FROM builder AS cpu_action_builder
 
@@ -136,7 +137,7 @@ WORKDIR /app
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --extra plugins --extra cpu-action
+    uv sync --extra ${VARIANT} --extra cpu-action
 
 FROM base_final AS final
 
@@ -208,7 +209,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     # Use inexact to avoid removing pre-installed packages in the environment
     # Use no-install-project to skip installing the current project (`nomad-distribution`)
-    uv sync --extra plugins --extra jupyter --no-install-project --inexact
+    uv sync --extra ${VARIANT} --extra jupyter --no-install-project --inexact
 
 
 FROM quay.io/jupyter/base-notebook:${JUPYTER_VERSION} AS jupyter
