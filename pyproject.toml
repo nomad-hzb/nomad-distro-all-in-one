@@ -29,7 +29,7 @@ dependencies = [
 ]
 
 [project.urls]
-repository = "https://github.com/nomad-hzb/hzb-bat-image"
+repository = "https://github.com/nomad-hzb/nomad-distro-all-in-one"
 
 [project.optional-dependencies]
 # Add your plugins to the list below.
