@@ -7,7 +7,6 @@
 ARG PYTHON_VERSION=3.12
 ARG UV_VERSION=0.7
 ARG JUPYTER_VERSION=2025-04-14
-ARG VARIANT
 
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv_image
 
@@ -57,6 +56,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 
 
 FROM base AS builder
+ARG VARIANT
 
 # Prevents Python from writing pyc files.
 ENV PYTHONDONTWRITEBYTECODE=1
@@ -122,6 +122,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     fi
 
 FROM builder AS gpu_action_builder
+ARG VARIANT
 
 WORKDIR /app
 
@@ -131,6 +132,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --extra ${VARIANT} --extra gpu-action
 
 FROM builder AS cpu_action_builder
+ARG VARIANT
 
 WORKDIR /app
 
@@ -174,6 +176,7 @@ COPY --chown=nomad:${UID} --from=gpu_action_builder /opt/venv /opt/venv
 
 
 FROM quay.io/jupyter/base-notebook:${JUPYTER_VERSION} AS jupyter_builder
+ARG VARIANT
 
 ENV UV_PROJECT_ENVIRONMENT=/opt/conda \
     UV_FROZEN=1
