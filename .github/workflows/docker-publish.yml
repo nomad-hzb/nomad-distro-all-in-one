@@ -47,6 +47,7 @@ jobs:
   # Job 1: Update Lock File
   update-lockfile:
     name: Update Python Lock File
+    needs: setup
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
