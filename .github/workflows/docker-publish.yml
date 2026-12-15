@@ -34,7 +34,7 @@ permissions:
 jobs:
 
   setup:
-    name Extract variants to build
+    name: Extract variants to build
     runs-on: ubuntu-latest
     outputs:
       variants: ${{ steps.read.outputs.variants }}
