@@ -140,16 +140,17 @@ jobs:
           - service: app
             target: final
             image_suffix: ""
+            variant: ${{ fromJSON(needs.setup.outputs.variants) }}
           - service: jupyter
             target: jupyter
             image_suffix: /jupyter
+            variant: plugins
           # - service: gpu-action
           #   target: gpu_action_final
           #   image_suffix: /gpu-action
           # - service: cpu-action
           #   target: cpu_action_final
           #   image_suffix: /cpu-action
-        variant: ${{ fromJSON(needs.setup.outputs.variants) }}
 
     steps:
       - uses: actions/checkout@v7
