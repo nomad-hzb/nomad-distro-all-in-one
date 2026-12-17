@@ -201,7 +201,7 @@ jobs:
   # Job 4: Run example upload tests and entrypoint tests
   run_tests:
     name: Run example upload tests and entrypoint tests
-    needs: build
+    needs: [setup, build]
     runs-on: ubuntu-latest
     env:
       APP_IMAGE: ${{ needs.build.outputs.app_image }}
