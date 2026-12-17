@@ -2,6 +2,8 @@
 
 # HZB All-In_one NOMAD Oasis Distribution
 
+for more information have alook into [all-in-one.md](all-in-one.md)
+
 This is the NOMAD Oasis distribution of HZB Battery Data Space.
 Below are instructions for how to [deploy this distribution](#deploying-the-distribution)
 and how to customize it through [adding plugins](#adding-a-plugin).
