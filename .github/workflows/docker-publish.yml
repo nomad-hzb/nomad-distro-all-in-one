@@ -131,16 +131,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service:
-          - app
-          - jupyter
+        service: [app]
           # - cpu-action
           # - gpu-action
+        variant: ${{ fromJSON(needs.setup.outputs.variants) }}
         include:
           - service: app
             target: final
             image_suffix: ""
-            variant: ${{ fromJSON(needs.setup.outputs.variants) }}
           - service: jupyter
             target: jupyter
             image_suffix: /jupyter
