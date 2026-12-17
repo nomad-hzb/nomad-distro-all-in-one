@@ -55,6 +55,9 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref_name }}
           submodules: true
+      
+      - name: create plugin list for unit tests
+        run: uv run --no-project --with tomlkit python create_plugin_list_for_tests.py
 
       - name: Install uv
         uses: astral-sh/setup-uv@v7
@@ -75,6 +78,7 @@ jobs:
           git config --global user.name github-actions
           git config --global user.email github-actions@github.com
           git add uv.lock
+          git add pyproject.toml
           if [[ `git status --porcelain` ]]; then
             git commit -m "Update lockfile"
             git push origin -o ci.skip # prevent triggering the pipeline again
