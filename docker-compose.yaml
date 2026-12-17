@@ -4,10 +4,10 @@
 
 # Reusable image definitions with environment variable overrides
 x-images:
-  nomad:      &nomad-image      ${APP_IMAGE:-ghcr.io/nomad-hzb/nomad-distro-all-in-one:${IMAGE_TAG:-main}}
+  nomad:      &nomad-image      ${APP_IMAGE:-ghcr.io/nomad-hzb/nomad-distro-all-in-one_${VARIANT}:${IMAGE_TAG:-main}}
   jupyter:    &jupyter-image    ${JUPYTER_IMAGE:-ghcr.io/nomad-hzb/nomad-distro-all-in-one/jupyter:${IMAGE_TAG:-main}}
-  cpu-worker: &cpu-worker-image ${NOMAD_CPU_WORKER_IMAGE:-ghcr.io/nomad-hzb/nomad-distro-all-in-one/cpu-action:${IMAGE_TAG:-main}}
-  gpu-worker: &gpu-worker-image ${NOMAD_GPU_WORKER_IMAGE:-ghcr.io/nomad-hzb/nomad-distro-all-in-one/gpu-action:${IMAGE_TAG:-main}}
+  cpu-worker: &cpu-worker-image ${NOMAD_CPU_WORKER_IMAGE:-ghcr.io/nomad-hzb/nomad-distro-all-in-one_${VARIANT}/cpu-action:${IMAGE_TAG:-main}}
+  gpu-worker: &gpu-worker-image ${NOMAD_GPU_WORKER_IMAGE:-ghcr.io/nomad-hzb/nomad-distro-all-in-one_${VARIANT}/gpu-action:${IMAGE_TAG:-main}}
   north:      &north-image      ${NOMAD_NORTH_IMAGE:-ghcr.io/fairmat-nfdi/nomad-north:2.0.2}
 
   temporal-admin:  &temporal-admin-image  docker.io/temporalio/admin-tools:${TEMPORAL_VERSION:-1.31}
