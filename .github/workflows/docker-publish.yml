@@ -192,7 +192,7 @@ jobs:
       - name: Set image output
         run: |
           FIRST_TAG=$(echo "${{ steps.meta.outputs.tags }}" | head -n1)
-          echo "${{ matrix.service }}_IMAGE=$FIRST_TAG" >> $GITHUB_ENV
+          echo "${{ matrix.service }}_${{ matrix.variant }}_IMAGE=$FIRST_TAG" >> $GITHUB_ENV
 
     outputs:
       app_image: ${{ env.app_IMAGE }}
