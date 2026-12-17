@@ -65,7 +65,7 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      - name: create plugin list for unit tests
+      - name: Create plugin list for unit tests
         run: uv run --no-project --with tomlkit python create_plugin_list_for_tests.py
 
       - name: Update lock file
