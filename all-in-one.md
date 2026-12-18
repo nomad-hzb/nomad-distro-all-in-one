@@ -7,6 +7,13 @@ The main differences between the repositories are that
 - we may have individuall logos
 - ... something missing here? 
 
+|Pro All-in-One|Con All-in-One|
+|--------------|--------------|
+|only one repo to maintain|more changes to this one repo|
+|only few Maintainers needed|Working with Pull Requests and Reviews|
+||formalized approach to branching, tagging and release creation|
+||using of the same tagged basebaseclasses version|
+
 ## additional parameters in .env file
 This Repo uses a few more environment variables. Therefore Fairmats `generate-env.sh` was enriched a bit.
 First it askes you to specify a variant identifier. Use this identifier also in the later steps (`pyproject.toml`).
