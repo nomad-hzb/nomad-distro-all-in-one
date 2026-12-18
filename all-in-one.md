@@ -1,8 +1,5 @@
 # nomad-distro-all-in-one
 
-TODO: 
-- renamings in RADME.md
-
 This Repository tries to unite several NOMAD repositories within [nomad-hzb](https://github.com/nomad-hzb) group.
 The main differences between the repositories are that 
 - we're using different sets of plugins

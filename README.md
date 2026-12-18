@@ -2,9 +2,10 @@
 
 # HZB All-In_one NOMAD Oasis Distribution
 
-for more information have alook into [all-in-one.md](all-in-one.md)
+This is the NOMAD Oasis distribution of nomad-hzb which tries to unite the other NOMAD repos in this group.
 
-This is the NOMAD Oasis distribution of HZB Battery Data Space.
+or more information have alook into [all-in-one.md](all-in-one.md)
+
 Below are instructions for how to [deploy this distribution](#deploying-the-distribution)
 and how to customize it through [adding plugins](#adding-a-plugin).
 
@@ -336,7 +337,7 @@ the backend, follow these steps to move tool sessions to `nomad_oasis_north_netw
 ### For an existing Oasis
 
 If you already have an Oasis running you only need to change the image in
-`docker-compose.yaml` (either by setting `APP_IMAGE` in your `.env` or updating `x-images.nomad` in `docker-compose.yaml`) with `ghcr.io/nomad-hzb/nomad-distro-all-in-one:main`.
+`docker-compose.yaml` (either by setting `APP_IMAGE` in your `.env` or updating `x-images.nomad` in `docker-compose.yaml`) with `ghcr.io/nomad-hzb/nomad-distro-all-in-one_<YOUR_VARIANT>:main`.
 
 If you want to use the `nomad.yaml` from this repository you also need to comment out
 the inclusion of the `nomad.yaml` under the volumes key of `x-nomad-base` in
