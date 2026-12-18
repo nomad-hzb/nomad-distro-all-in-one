@@ -7,6 +7,14 @@ The main differences between the repositories are that
 - we may have individuall logos
 - ... something missing here? 
 
+|Pro All-in-One|Con All-in-One|
+|--------------|--------------|
+|only one repo to maintain|more changes to this one repo|
+|only few Maintainers needed|Working with Pull Requests and Reviews|
+||formalized approach to branching, tagging and release creation|
+||using of the same tagged basebaseclasses version|
+||more merge conflicts because of making things more configurable|
+
 ## additional parameters in .env file
 This Repo uses a few more environment variables. Therefore Fairmats `generate-env.sh` was enriched a bit.
 First it askes you to specify a variant identifier. Use this identifier also in the later steps (`pyproject.toml`).
@@ -29,6 +37,7 @@ in `pyproject.toml`:
     ...
     ]
     ```
+- maybe add needed packages to [jupyter] in the toml file
 - optionally, because this is also done by the pipeline: generate the `plugins` section from all the plugins of all variants:
     ```bash
     python3 -m venv .venv       # only at first time
@@ -37,9 +46,20 @@ in `pyproject.toml`:
     python create_plugin_list_for_tests.py
     deactivate
     ```
-- update the lockfile after that (this is also done by pipeline, like everytime):
+- update the lockfile after that (this is also done by pipeline, like before):
     ```bash
     uv lock
+    ```
+- define your plugin entry points in the `.env` file (no longer in `nomad.yaml`). Therefor use the `NOMAD_PLUGINS_ENTRY_POINTS_INCLUDE` variable:
+    ```
+    NOMAD_PLUGINS_ENTRY_POINTS_INCLUDE="[
+    \"nomad_north_jupyter.north_tools:jupyter\",
+    \"nomad_north_voila.north_tools:voila\",
+    \"nomad_battery_space.schema_packages:hzb_bs_package\",
+    \"nomad_battery_space.schema_packages:hzb_bs_assembly_package\",
+    ...
+    \"nomad_material_processing.solution:schema\",
+    ]"
     ```
 
 ## how to add custom logos

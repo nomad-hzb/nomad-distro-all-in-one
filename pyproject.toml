@@ -21,7 +21,6 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
 dependencies = [
-  "nomad-baseclasses @ git+https://github.com/nomad-hzb/nomad-baseclasses.git@v1.0.1",
   "nomad-lab[parsing,infrastructure]==2.0.2",
   "setuptools",
   "netcdf4==1.7.2",
@@ -32,7 +31,7 @@ dependencies = [
 repository = "https://github.com/nomad-hzb/nomad-distro-all-in-one"
 
 [tool.nomad-distribution]
-variants = ["battery-data-space"]
+variants = ["battery-data-space", "chemical-energy"]
 
 [project.optional-dependencies]
 # Add your plugins to the list below.
@@ -41,6 +40,7 @@ common = [
   "nomad-north-jupyter>=0.2.6",
   "nomad-north-voila>=0.1.15",
   "nomad-gui==2.0.2",
+  'nomad-baseclasses @ git+https://github.com/nomad-hzb/nomad-baseclasses.git',
 ]
 
 battery-data-space = [
@@ -58,10 +58,16 @@ battery-data-space = [
   "nomad-parser-plugins-atomistic>=1.0.14",
   "nomad-parser-plugins-workflow>=1.2.0",
   "nomad-parser-plugins-database>=1.1.3",
-  "nomad-baseclasses @ git+https://github.com/nomad-hzb/nomad-baseclasses.git@v1.0.1",
-  "nomad-battery-space @ git+https://github.com/nomad-hzb/nomad-battery-space.git@v0.2.6",
+  "nomad-battery-space @ git+https://github.com/nomad-hzb/nomad-battery-space.git@v0.3.0_aiotest1",
 ]
 
+chemical-energy = [
+  'nomad-material-processing',
+  'nomad-measurements',
+  'nomad-chemical-energy @ git+https://github.com/nomad-hzb/nomad-chemical-energy.git',
+]
+
+# this is currently a merge for all variants
 jupyter = [
   "jupyter-events",
   "voila",
@@ -69,6 +75,12 @@ jupyter = [
   "ipyaggrid",
   "ipyvuetify",
   "pyvis",
+  'ipysheet',
+  'ipydatagrid',
+  'jupyter-flex',
+  'ipympl',
+  'lmfit',
+  'jupyterlab_h5web',
 ]
 gpu-action = []
 cpu-action = []
@@ -82,6 +94,7 @@ plugins = [
     "nomad-north-jupyter>=0.2.6",
     "nomad-north-voila>=0.1.15",
     "nomad-gui==2.0.2",
+    "nomad-baseclasses @ git+https://github.com/nomad-hzb/nomad-baseclasses.git",
     "nomad-schema-plugin-run>=1.0.5",
     "nomad-schema-plugin-simulation-workflow>=1.0.11",
     "nomad-normalizer-plugin-bandstructure>=1.0.4",
@@ -95,8 +108,10 @@ plugins = [
     "nomad-parser-plugins-atomistic>=1.0.14",
     "nomad-parser-plugins-workflow>=1.2.0",
     "nomad-parser-plugins-database>=1.1.3",
-    "nomad-baseclasses @ git+https://github.com/nomad-hzb/nomad-baseclasses.git@v1.0.1",
-    "nomad-battery-space @ git+https://github.com/nomad-hzb/nomad-battery-space.git@v0.2.6",
+    "nomad-battery-space @ git+https://github.com/nomad-hzb/nomad-battery-space.git@v0.3.0_aiotest1",
+    "nomad-material-processing",
+    "nomad-measurements",
+    "nomad-chemical-energy @ git+https://github.com/nomad-hzb/nomad-chemical-energy.git",
 ]
 
 [tool.uv]
