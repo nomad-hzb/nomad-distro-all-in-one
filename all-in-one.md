@@ -29,6 +29,7 @@ in `pyproject.toml`:
     ...
     ]
     ```
+- maybe add needed packages to [jupyter] in the toml file
 - optionally, because this is also done by the pipeline: generate the `plugins` section from all the plugins of all variants:
     ```bash
     python3 -m venv .venv       # only at first time
@@ -37,7 +38,7 @@ in `pyproject.toml`:
     python create_plugin_list_for_tests.py
     deactivate
     ```
-- update the lockfile after that (this is also done by pipeline, like everytime):
+- update the lockfile after that (this is also done by pipeline, like before):
     ```bash
     uv lock
     ```
