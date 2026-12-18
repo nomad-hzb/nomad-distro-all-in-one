@@ -41,6 +41,17 @@ in `pyproject.toml`:
     ```bash
     uv lock
     ```
+- define your plugin entry points in the `.env` file (no longer in `nomad.yaml`). Therefor use the `NOMAD_PLUGINS_ENTRY_POINTS_INCLUDE` variable:
+    ```
+    NOMAD_PLUGINS_ENTRY_POINTS_INCLUDE="[
+    \"nomad_north_jupyter.north_tools:jupyter\",
+    \"nomad_north_voila.north_tools:voila\",
+    \"nomad_battery_space.schema_packages:hzb_bs_package\",
+    \"nomad_battery_space.schema_packages:hzb_bs_assembly_package\",
+    ...
+    \"nomad_material_processing.solution:schema\",
+    ]"
+    ```
 
 ## how to add custom logos
 If you wanna have costum logos for your NOMAD you can put them in the `assets` folder. Create a sub folder with the identifier of your variant and put your images there.

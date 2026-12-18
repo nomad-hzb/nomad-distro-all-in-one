@@ -25,7 +25,8 @@ read -p "proxy port (e.g. 1234): " PROXY_PORT
 read -p "how many workers your oasis should have? " WORKER_REPLICA_COUNT
 read -p "how many memory should a worker have (e.g. 3G)? " WORKER_MAX_MEMORY
 read -p "how many cpu cores a worker should have (e.g. 2.0)? " WORKER_MAX_CPU_COUNT
-read -p "host name (e.g. localhost): " NOMAD_HOSTNAME # TODO: remove https:// and http://
+read -p "host name (e.g. localhost): " NOMAD_HOSTNAME
+read -p "maintainer e-mail: " NOMAD_META_MAINTAINER_EMAIL
 NOMAD_HOSTNAME="${NOMAD_HOSTNAME//https\:\/\//}"
 NOMAD_HOSTNAME="${NOMAD_HOSTNAME//http\:\/\//}"
 
@@ -53,6 +54,7 @@ NOMAD_FS_STAGING_EXTERNAL='$VOLUMES_FOLDER/fs/staging'
 NOMAD_HOSTNAME='$NOMAD_HOSTNAME'
 NOMAD_META_DEPLOYMENT='oasis'
 NOMAD_META_DEPLOYMENT_URL='https://${NOMAD_HOSTNAME}'
+NOMAD_META_MAINTAINER_EMAIL='$NOMAD_META_MAINTAINER_EMAIL'
 
 EOF
 then
