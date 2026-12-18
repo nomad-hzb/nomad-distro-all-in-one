@@ -13,6 +13,7 @@ The main differences between the repositories are that
 |only few Maintainers needed|Working with Pull Requests and Reviews|
 ||formalized approach to branching, tagging and release creation|
 ||using of the same tagged basebaseclasses version|
+||more merge conflicts because of making things more configurable|
 
 ## additional parameters in .env file
 This Repo uses a few more environment variables. Therefore Fairmats `generate-env.sh` was enriched a bit.
