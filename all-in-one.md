@@ -1,6 +1,7 @@
 # nomad-distro-all-in-one
 
-TODO: rewrite copier service to use logos and images for specific variants
+TODO: 
+- renamings in RADME.md
 
 This Repository tries to unite several NOMAD repositories within [nomad-hzb](https://github.com/nomad-hzb) group.
 The main differences between the repositories are that 
@@ -44,4 +45,8 @@ in `pyproject.toml`:
     uv lock
     ```
 
-
+## how to add custom logos
+If you wanna have costum logos for your NOMAD you can put them in the `assets` folder. Create a sub folder with the identifier of your variant and put your images there.
+Their names and in some cases their dimensions have to be  the same like the files to be replaced. In the `docker-compose.yaml` file you can find the `copier` service which executes `scripts/copy-assets.sh`.
+In that script you can see a list of files, which can currently be replaced in the `nomad_oasis_app` container. Another possibility is to take all the files from another variant, like `assets/battery-data-space`, and replace them in you own folder.
+When you like to test it, don't forget to delete the browsers images cache, and have a look into the logs of the `copier` service
