@@ -259,10 +259,10 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Install dependencies
-        run: uv sync --extra ${{ matrix.variant }}
+        run: uv sync --extra ${{ matrix.variant }} --extra dev
 
       - name: Run tests
         working-directory: tests
         run: |
           export PLUGINS_STRING=$(echo "$PLUGIN_TESTS_PLUGINS_TO_SKIP" | tr '\n' ',' | sed 's/,$//')
-          uv run --extra ${{ matrix.variant }} pytest -p no:warnings -sv
+          uv run --extra ${{ matrix.variant }} --extra dev pytest -p no:warnings -sv
